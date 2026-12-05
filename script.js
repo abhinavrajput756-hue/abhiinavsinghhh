@@ -20,107 +20,12 @@
       updateClock();
       setInterval(updateClock, 30000);
 
-      // 0B. Interactive Portrait Photo Uploader + Permanent HTML Export
-      const photoCard = document.getElementById('photo-card');
-      const photoInput = document.getElementById('photo-input');
-      const profileImg = document.getElementById('profile-img');
-      const profileVideo = document.getElementById('profile-video');
-      const photoHint = document.getElementById('photo-hint');
-      const photoExportBtn = document.getElementById('photo-export-btn');
-
-      function applyPortraitImage(src) {
-        if (!profileImg) return;
-        if (profileVideo) {
-          profileVideo.pause();
-          profileVideo.style.display = 'none';
-        }
-        profileImg.src = src;
-        profileImg.style.display = 'block';
-        if (photoHint) photoHint.textContent = 'Change Media';
-        if (photoExportBtn) photoExportBtn.style.display = 'inline-block';
-      }
-
-      function compressPortrait(file, callback) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 720;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) {
-                h = Math.round((h * maxDim) / w);
-                w = maxDim;
-              } else {
-                w = Math.round((w * maxDim) / h);
-                h = maxDim;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            callback(canvas.toDataURL('image/jpeg', 0.86));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      }
-
+      // 0B. Keep the profile portrait fixed for every visitor.
+      // Clear any older browser-only photo override from previous versions.
       try {
-        const savedPhoto = localStorage.getItem('abhinav_portrait_v1');
-        if (savedPhoto) {
-          applyPortraitImage(savedPhoto);
-        }
+        localStorage.removeItem('abhinav_portrait_v1');
+        localStorage.removeItem('abhinav_portrait_vid_v1');
       } catch {}
-
-      if (photoExportBtn) {
-        photoExportBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const hasImg = profileImg && profileImg.style.display === 'block' && profileImg.src;
-          if (!hasImg) return;
-
-          const clone = document.documentElement.cloneNode(true);
-          const cloneImg = clone.querySelector('#profile-img');
-          const cloneExport = clone.querySelector('#photo-export-btn');
-          const cloneHint = clone.querySelector('#photo-hint');
-          if (hasImg && cloneImg) {
-            cloneImg.setAttribute('src', profileImg.src);
-            cloneImg.style.display = 'block';
-          }
-
-          if (cloneExport) cloneExport.remove();
-          if (cloneHint) cloneHint.remove();
-          const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
-          const blob = new Blob([htmlOut], { type: 'text/html' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'index.html';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 2000);
-        });
-      }
-
-      if (photoCard && photoInput) {
-        photoCard.addEventListener('click', () => photoInput.click());
-        photoInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-
-          compressPortrait(file, (optimizedDataUrl) => {
-            applyPortraitImage(optimizedDataUrl);
-            try {
-              localStorage.removeItem('abhinav_portrait_vid_v1');
-              localStorage.setItem('abhinav_portrait_v1', optimizedDataUrl);
-            } catch {}
-          });
-        });
-      }
 
       // 1. Skills Data, Category Filters & Interactive Radial Modal
       const skills = [
