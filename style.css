@@ -712,31 +712,11 @@
       display: grid;
       place-items: center;
       margin: 0;
-      cursor: pointer;
+      cursor: default;
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.2),
         0 0 80px rgba(228, 201, 136, 0.12),
         0 24px 60px rgba(0, 0, 0, 0.38);
-    }
-
-    .photo-upload-hint {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      z-index: 3;
-      padding: 0.36rem 0.78rem;
-      border-radius: 999px;
-      background: rgba(9, 11, 20, 0.75);
-      border: 1px solid rgba(228, 201, 136, 0.32);
-      color: var(--gold-bright);
-      font: 500 0.74rem 'JetBrains Mono', monospace;
-      backdrop-filter: blur(10px);
-      transition: background 0.25s ease, transform 0.25s ease;
-    }
-
-    .photo:hover .photo-upload-hint {
-      background: rgba(228, 201, 136, 0.2);
-      transform: translateY(-1px);
     }
 
     .photo-ring {
