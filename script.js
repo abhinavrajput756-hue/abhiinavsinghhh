@@ -1010,6 +1010,15 @@
       }
 
 
+      // Route both resume links to the generated PDF and open the resume modal.
+      document.querySelectorAll('a[href="Abhinav_Singh_Resume.pdf"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          triggerPdfDownload();
+          if (resumeModal) resumeModal.classList.add('open');
+        });
+      });
+
       if (rmDownloadPdf) {
         rmDownloadPdf.addEventListener('click', triggerPdfDownload);
       }
@@ -1043,32 +1052,56 @@
     })();
 
 (() => {
-      const task = document.getElementById('workflow-task');
-      const output = document.getElementById('workflow-output');
-      const build = document.getElementById('build-workflow-prompt');
-      const copy = document.getElementById('copy-workflow-prompt');
-      const status = document.getElementById('workflow-copy-status');
-      if (!task || !output || !build || !copy) return;
-      build.addEventListener('click', () => {
-        const goal = task.value.trim();
-        if (!goal) { status.textContent = 'Add a task first, then build your prompt.'; task.focus(); return; }
-        output.value = [
-          'Role: Act as a careful assistant with relevant subject expertise.',
-          '', 'Goal: ' + goal,
-          '', 'Context: Ask for missing information instead of making assumptions.',
-          '', 'Instructions:',
-          '1. Break the task into clear, manageable steps.',
-          '2. Explain important assumptions and limitations.',
-          '3. Use a structured, easy-to-review format.',
-          '4. Do not invent facts, sources, or data.',
-          '5. End with a checklist I can use to verify the result.',
-          '', 'Output: Summary, step-by-step result, assumptions, and verification checklist.'
-        ].join('\n');
-        status.textContent = 'Prompt created. Review it, then copy or edit it.';
-      });
-      copy.addEventListener('click', async () => {
-        if (!output.value.trim()) { status.textContent = 'Build a prompt before copying it.'; return; }
-        try { await navigator.clipboard.writeText(output.value); status.textContent = 'Prompt copied to clipboard.'; }
-        catch { output.focus(); output.select(); status.textContent = document.execCommand('copy') ? 'Prompt copied to clipboard.' : 'Select and copy the prompt manually.'; }
-      });
-    })();
+  const task = document.getElementById('workflow-task');
+  const output = document.getElementById('workflow-output');
+  const build = document.getElementById('build-workflow-prompt');
+  const copy = document.getElementById('copy-workflow-prompt');
+  const status = document.getElementById('workflow-copy-status');
+
+  if (task && output && build && copy) {
+    build.addEventListener('click', () => {
+      const goal = task.value.trim();
+      if (!goal) {
+        if (status) status.textContent = 'Add a task first, then build your prompt.';
+        task.focus();
+        return;
+      }
+      output.value = [
+        'Role: Act as a careful assistant with relevant subject expertise.',
+        '',
+        'Goal: ' + goal,
+        '',
+        'Context: Ask for missing information instead of making assumptions.',
+        '',
+        'Instructions:',
+        '1. Break the task into clear, manageable steps.',
+        '2. Explain important assumptions and limitations.',
+        '3. Use a structured, easy-to-review format.',
+        '4. Do not invent facts, sources, or data.',
+        '5. End with a checklist I can use to verify the result.',
+        '',
+        'Output: Summary, step-by-step result, assumptions, and verification checklist.'
+      ].join('\n');
+      if (status) status.textContent = 'Prompt created. Review it, then copy or edit it.';
+    });
+
+    copy.addEventListener('click', async () => {
+      if (!output.value.trim()) {
+        if (status) status.textContent = 'Build a prompt before copying it.';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(output.value);
+        if (status) status.textContent = 'Prompt copied to clipboard.';
+      } catch {
+        output.focus();
+        output.select();
+        if (status) {
+          status.textContent = document.execCommand('copy')
+            ? 'Prompt copied to clipboard.'
+            : 'Select and copy the prompt manually.';
+        }
+      }
+    });
+  }
+})();
