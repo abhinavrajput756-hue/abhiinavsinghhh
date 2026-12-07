@@ -184,6 +184,21 @@
             'Persists subject targets locally in the browser using LocalStorage.',
             'Designed with tactile dark-mode glass cards for late-night study sessions.'
           ]
+        },
+        {
+          id: 3,
+          cat: 'systems',
+          tag: '04 / Simulation & Code',
+          status: 'Ready to Push',
+          title: 'Banking Simulation System',
+          summary: 'A structured banking simulation modeling customer accounts, deposits, withdrawals, balance checks, and clean transaction workflows.',
+          stack: ['Simulation', 'Accounts', 'Transactions', 'GitHub'],
+          repoUrl: 'https://github.com/abhinavrajput756-hue/banking-simulation-system',
+          points: [
+            'Models core banking operations including account creation, deposits, withdrawals, and balance validation.',
+            'Tracks transaction workflows cleanly with structured state updates and edge-case checks for invalid amounts or insufficient funds.',
+            'Organized as a version-controlled GitHub repository ready for ongoing testing, documentation, and feature iterations.'
+          ]
         }
       ];
 
@@ -219,6 +234,7 @@
       function renderProjectPreview(p) {
         if (p.id === 0) return `<div class="project-preview" aria-label="Illustrative data dashboard concept"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> DATA SNAPSHOT</div><div class="preview-metrics"><span><b>CSV</b>Input</span><span><b>μ</b>Mean</span><span><b>↗</b>Trend</span></div><div class="preview-bars"><i style="height:38%"></i><i style="height:64%"></i><i style="height:50%"></i><i style="height:82%"></i><i style="height:69%"></i><i style="height:94%"></i></div></div>`;
         if (p.id === 1) return `<div class="project-preview" aria-label="Illustrative C code concept"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> memory_lab.c</div><div class="preview-code"><em>int</em> main(void) {<br>  int *values = malloc(n * sizeof(int));<br>  if (!values) return 1;<br>  <em>/* practise, test, learn */</em><br>  free(values);<br>}</div></div>`;
+        if (p.id === 3) return `<div class="project-preview" aria-label="Illustrative banking simulation concept"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> BANKING SIM</div><div class="preview-metrics"><span><b>ACCT</b>Ledger</span><span><b>+₹</b>Deposit</span><span><b>-₹</b>Withdraw</span></div><div class="preview-code"><em>TXN</em> #1042 • status: <em>VERIFIED</em><br>balance = prev + deposit - withdraw;</div></div>`;
         return `<div class="project-preview" aria-label="Illustrative study planner concept"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> STUDY PLANNER</div><div class="preview-gpa"><span><b>SGPA</b>Target</span><span><b>5</b>Subjects</span><span><b>Weekly</b>Plan</span></div></div>`;
       }
 
@@ -265,6 +281,16 @@
         document.getElementById('pm-desc').textContent = p.summary;
         document.getElementById('pm-points').innerHTML = p.points.map((pt) => `<li>${pt}</li>`).join('');
         document.getElementById('pm-stack').innerHTML = p.stack.map((st) => `<span>${st}</span>`).join('');
+        const repoLink = document.getElementById('pm-repo');
+        if (repoLink) {
+          if (p.repoUrl) {
+            repoLink.href = p.repoUrl;
+            repoLink.hidden = false;
+          } else {
+            repoLink.removeAttribute('href');
+            repoLink.hidden = true;
+          }
+        }
         projModal.classList.add('open');
         document.getElementById('pm-close').focus();
       }
@@ -319,14 +345,6 @@
           }
         });
       }
-
-      addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (modal.classList.contains('open')) closeSkill();
-          if (projModal && projModal.classList.contains('open')) closeProjectModal();
-          if (resumeModal && resumeModal.classList.contains('open')) closeResumeModal();
-        }
-      });
 
       // 1C. Interactive Data Sandbox & FAQ Accordion
       const labDatasets = [
@@ -637,10 +655,12 @@
           navbar.classList.toggle('scrolled', scrollY > 40);
         }
 
+        const navIds = new Set(navLinks.map((a) => a.getAttribute('href')));
         let currentId = '';
         document.querySelectorAll('section[id]').forEach((sec) => {
-          if (sec.getBoundingClientRect().top < innerHeight * 0.44) {
-            currentId = '#' + sec.id;
+          const href = '#' + sec.id;
+          if (navIds.has(href) && sec.getBoundingClientRect().top < innerHeight * 0.44) {
+            currentId = href;
           }
         });
 
@@ -678,7 +698,7 @@
 
       document
         .querySelectorAll(
-          'section:not(.hero) h2, .section-eyebrow, .photo, .story > p, .facts, .pillar, .filter-bar, .hint, .chips, .exploring-strip, .projects-grid, .timeline li, .sprint-card, .contact > p, .topic-pills, .contact form, .links'
+          'section:not(.hero) h2, .section-eyebrow, .photo, .story > p, .facts, .pillar, .filter-bar, .hint, .chips, .exploring-strip, .projects-grid, .proof-grid, .milestones-resume, .timeline li, .sprint-card, .contact > p, .topic-pills, .contact form, .links'
         )
         .forEach((el) => {
           const parent = el.parentElement;
@@ -762,6 +782,48 @@
         });
       }
 
+      const formStatus = document.getElementById('form-status');
+      const charCountEl = document.getElementById('char-count');
+
+      function setFormStatus(text, type) {
+        if (!formStatus) return;
+        formStatus.textContent = text;
+        formStatus.classList.remove('ok', 'err');
+        if (type === 'ok' || type === 'err') {
+          formStatus.classList.add(type);
+        }
+      }
+
+      async function sendViaStaticFallback({ name, email, subj, msg }) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/abhinavrajput756@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              _subject: subj,
+              message: msg,
+              _captcha: 'false',
+              _template: 'table'
+            }),
+            signal: controller.signal
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === 'false' || data.success === false) {
+            throw new Error(data.message || 'Could not deliver your message right now. Please try again or use Compose in Gmail.');
+          }
+          return true;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       if (form) {
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
@@ -770,54 +832,71 @@
           const subj = (subjectInput?.value || '').trim() || `Portfolio Message from ${name}`;
           const msg = (document.getElementById('f-msg')?.value || '').trim();
 
-          const isSandboxedPreview = !location.protocol.startsWith('http');
+          if (!name || !email || !msg) {
+            setFormStatus('Please fill in your name, email, and message before sending.', 'err');
+            return;
+          }
 
           if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.querySelector('span').textContent = 'Sending...';
           }
+          setFormStatus('Sending your message...', '');
+
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 15000);
 
           try {
-            if (isSandboxedPreview) {
-              throw new Error('SANDBOX_ORIGIN');
+            let delivered = false;
+
+            if (location.protocol.startsWith('http')) {
+              const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                  name,
+                  email,
+                  subject: subj,
+                  message: msg
+                }),
+                signal: controller.signal
+              });
+
+              if (res.status === 404 || res.status === 405) {
+                delivered = await sendViaStaticFallback({ name, email, subj, msg });
+              } else {
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.ok) {
+                  throw new Error(data.error || 'Could not send your message via SMTP right now.');
+                }
+                delivered = true;
+              }
+            } else {
+              throw new Error('Open the site over HTTP/HTTPS to send messages directly.');
             }
 
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 5000);
-
-            const res = await fetch('https://formsubmit.co/ajax/abhinavrajput756@gmail.com', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-              },
-              body: JSON.stringify({
-                name,
-                email,
-                _subject: subj,
-                message: msg,
-                _captcha: 'false',
-                _template: 'table'
-              }),
-              signal: controller.signal
-            });
-            clearTimeout(timer);
-
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok || data.success === 'false') {
-              throw new Error(data.message || 'ENDPOINT_REJECTED');
+            if (delivered) {
+              if (submitBtn) submitBtn.querySelector('span').textContent = '✓ Sent!';
+              setFormStatus('Message sent! Thanks for reaching out — I will reply within 24–48 hours.', 'ok');
+              form.reset();
+              if (charCountEl) charCountEl.textContent = '0 / 600';
+              document.querySelectorAll('.topic-pill').forEach((p) => p.classList.remove('selected'));
+              setTimeout(() => {
+                if (submitBtn) submitBtn.querySelector('span').textContent = 'Send message';
+              }, 3000);
             }
-
-            if (submitBtn) submitBtn.querySelector('span').textContent = '✓ Sent!';
-            form.reset();
-            document.querySelectorAll('.topic-pill').forEach((p) => p.classList.remove('selected'));
-            setTimeout(() => {
-              if (submitBtn) submitBtn.querySelector('span').textContent = 'Send message';
-            }, 3000);
           } catch (err) {
-            window.open(buildGmailUrl(), '_blank', 'noopener,noreferrer');
+            const message =
+              err && err.name === 'AbortError'
+                ? 'Request timed out while sending. Please try again or use Compose in Gmail.'
+                : (err && err.message) || 'Could not send your message right now. Please try again or use Compose in Gmail.';
+            setFormStatus(message, 'err');
             if (submitBtn) submitBtn.querySelector('span').textContent = 'Send message';
           } finally {
+            clearTimeout(timer);
             if (submitBtn) {
               submitBtn.disabled = false;
             }
@@ -840,10 +919,11 @@
         }
       };
 
-      const resumeBtn = document.getElementById('resume-btn');
+      const resumeTriggers = document.querySelectorAll('[data-resume-trigger]');
       const resumeModal = document.getElementById('resume-modal');
       const rmDownloadPdf = document.getElementById('rm-download-pdf');
       const rmPrintPdf = document.getElementById('rm-print-pdf');
+      let lastResumeTrigger = null;
 
       function buildResumePdfBlob() {
         const lines = [
@@ -910,17 +990,25 @@
         setTimeout(() => URL.revokeObjectURL(url), 2000);
       }
 
-      function closeResumeModal() {
-        if (resumeModal) resumeModal.classList.remove('open');
+      function openResumeModal(triggerEl) {
+        if (!resumeModal) return;
+        lastResumeTrigger = triggerEl || null;
+        resumeModal.classList.add('open');
+        const closeBtn = document.getElementById('rm-close');
+        if (closeBtn) closeBtn.focus();
       }
 
+      function closeResumeModal() {
+        if (resumeModal) resumeModal.classList.remove('open');
+        if (lastResumeTrigger) lastResumeTrigger.focus();
+      }
 
-      // Route both resume links to the generated PDF and open the resume modal.
-      document.querySelectorAll('a[href="Abhinav_Singh_Resume.pdf"]').forEach((link) => {
-        link.addEventListener('click', (e) => {
+      // Route both resume buttons to the generated PDF and open the resume modal.
+      resumeTriggers.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
           e.preventDefault();
           triggerPdfDownload();
-          if (resumeModal) resumeModal.classList.add('open');
+          openResumeModal(btn);
         });
       });
 
@@ -954,59 +1042,66 @@
           }
         });
       }
-    })();
 
-(() => {
-  const task = document.getElementById('workflow-task');
-  const output = document.getElementById('workflow-output');
-  const build = document.getElementById('build-workflow-prompt');
-  const copy = document.getElementById('copy-workflow-prompt');
-  const status = document.getElementById('workflow-copy-status');
-
-  if (task && output && build && copy) {
-    build.addEventListener('click', () => {
-      const goal = task.value.trim();
-      if (!goal) {
-        if (status) status.textContent = 'Add a task first, then build your prompt.';
-        task.focus();
-        return;
-      }
-      output.value = [
-        'Role: Act as a careful assistant with relevant subject expertise.',
-        '',
-        'Goal: ' + goal,
-        '',
-        'Context: Ask for missing information instead of making assumptions.',
-        '',
-        'Instructions:',
-        '1. Break the task into clear, manageable steps.',
-        '2. Explain important assumptions and limitations.',
-        '3. Use a structured, easy-to-review format.',
-        '4. Do not invent facts, sources, or data.',
-        '5. End with a checklist I can use to verify the result.',
-        '',
-        'Output: Summary, step-by-step result, assumptions, and verification checklist.'
-      ].join('\n');
-      if (status) status.textContent = 'Prompt created. Review it, then copy or edit it.';
-    });
-
-    copy.addEventListener('click', async () => {
-      if (!output.value.trim()) {
-        if (status) status.textContent = 'Build a prompt before copying it.';
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(output.value);
-        if (status) status.textContent = 'Prompt copied to clipboard.';
-      } catch {
-        output.focus();
-        output.select();
-        if (status) {
-          status.textContent = document.execCommand('copy')
-            ? 'Prompt copied to clipboard.'
-            : 'Select and copy the prompt manually.';
+      addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (modal.classList.contains('open')) closeSkill();
+          if (projModal && projModal.classList.contains('open')) closeProjectModal();
+          if (resumeModal && resumeModal.classList.contains('open')) closeResumeModal();
         }
+      });
+
+      // 12. AI Workflow Prompt Builder
+      const task = document.getElementById('workflow-task');
+      const output = document.getElementById('workflow-output');
+      const build = document.getElementById('build-workflow-prompt');
+      const copy = document.getElementById('copy-workflow-prompt');
+      const status = document.getElementById('workflow-copy-status');
+
+      if (task && output && build && copy) {
+        build.addEventListener('click', () => {
+          const goal = task.value.trim();
+          if (!goal) {
+            if (status) status.textContent = 'Add a task first, then build your prompt.';
+            task.focus();
+            return;
+          }
+          output.value = [
+            'Role: Act as a careful assistant with relevant subject expertise.',
+            '',
+            'Goal: ' + goal,
+            '',
+            'Context: Ask for missing information instead of making assumptions.',
+            '',
+            'Instructions:',
+            '1. Break the task into clear, manageable steps.',
+            '2. Explain important assumptions and limitations.',
+            '3. Use a structured, easy-to-review format.',
+            '4. Do not invent facts, sources, or data.',
+            '5. End with a checklist I can use to verify the result.',
+            '',
+            'Output: Summary, step-by-step result, assumptions, and verification checklist.'
+          ].join('\n');
+          if (status) status.textContent = 'Prompt created. Review it, then copy or edit it.';
+        });
+
+        copy.addEventListener('click', async () => {
+          if (!output.value.trim()) {
+            if (status) status.textContent = 'Build a prompt before copying it.';
+            return;
+          }
+          try {
+            await navigator.clipboard.writeText(output.value);
+            if (status) status.textContent = 'Prompt copied to clipboard.';
+          } catch {
+            output.focus();
+            output.select();
+            if (status) {
+              status.textContent = document.execCommand('copy')
+                ? 'Prompt copied to clipboard.'
+                : 'Select and copy the prompt manually.';
+            }
+          }
+        });
       }
-    });
-  }
-})();
+    })();

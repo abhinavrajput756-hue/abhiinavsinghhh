@@ -49,7 +49,7 @@
         <p class="lead">Studying BCA (Data Science) at Chandigarh University and turning data and code into things people can use.</p>
         <div class="cta">
           <a class="btn primary mag" href="#about">Meet me</a>
-          <a class="btn glass mag" href="Abhinav_Singh_Resume.pdf" download="Abhinav_Singh_Resume.pdf" id="resume-btn">Download resume</a>
+          <button type="button" class="btn glass mag" id="resume-btn" data-resume-trigger aria-haspopup="dialog">Download resume</button>
         </div>
         <div class="hero-metrics">
           <div class="metric-box">
@@ -251,6 +251,26 @@
               <span class="proj-cta">Details →</span>
             </div>
           </article>
+
+          <article class="glass card proj" data-tilt="" data-pid="3" tabindex="0" role="button" aria-label="Inspect Banking Simulation System">
+            <div>
+              <div class="proj-top">
+                <span class="proj-tag">04 / Simulation &amp; Code</span>
+                <span class="proj-status">Ready to Push</span>
+              </div>
+              <div class="project-preview" aria-label="Illustrative banking simulation concept">
+                <div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> BANKING SIM</div>
+                <div class="preview-metrics"><span><b>ACCT</b>Ledger</span><span><b>+₹</b>Deposit</span><span><b>-₹</b>Withdraw</span></div>
+                <div class="preview-code"><em>TXN</em> #1042 • status: <em>VERIFIED</em><br>balance = prev + deposit - withdraw;</div>
+              </div>
+              <h3>Banking Simulation System</h3>
+              <p>A structured banking simulation modeling customer accounts, deposits, withdrawals, balance checks, and clean transaction workflows.</p>
+            </div>
+            <div class="proj-foot">
+              <small>Simulation • Accounts • Transactions • GitHub</small>
+              <span class="proj-cta">Details →</span>
+            </div>
+          </article>
         </div>
       <p class="project-note">The visuals above are illustrative concept previews, not screenshots of deployed products. Project-specific repository and live-demo links will be added when each build is published.</p>
     </section>
@@ -334,10 +354,71 @@
       </div>
     </section>
 
+    <!-- Milestones -->
+    <section id="milestones">
+      <div class="skills-head">
+        <div>
+          <span class="section-eyebrow rv" style="transition-delay: 0ms;">Proof &amp; progress</span>
+          <h2 class="rv" style="transition-delay: 75ms;">Building in public</h2>
+          <p class="hint rv" style="transition-delay: 150ms;">A transparent snapshot of what is published, what is in progress, and what I am working toward next.</p>
+        </div>
+      </div>
+
+      <div class="proof-grid">
+        <article class="glass card proof-card">
+          <span class="proof-kicker">Code &amp; repositories</span>
+          <h3>Find me on GitHub</h3>
+          <p>Explore my public repositories and contribution history. Individual project links will be added as each build is published.</p>
+          <div class="proof-actions">
+            <a class="proof-link" href="https://github.com/abhinavrajput756-hue?tab=repositories" target="_blank" rel="noopener noreferrer">Browse repositories ↗</a>
+            <a class="proof-link" href="https://github.com/abhinavrajput756-hue?tab=overview" target="_blank" rel="noopener noreferrer">View profile activity ↗</a>
+          </div>
+        </article>
+        <article class="glass card proof-card">
+          <span class="proof-kicker">Next milestones</span>
+          <h3>What I'm working toward</h3>
+          <ul class="milestone-list">
+            <li>Publish the Student Dataset &amp; Grade Analyzer with a README and sample dataset.</li>
+            <li>Complete and document the C Memory &amp; Algorithms Workbench.</li>
+            <li>Turn the CU Study &amp; GPA Planner concept into a tested browser tool.</li>
+            <li>Build a documented AI-assisted workflow project.</li>
+          </ul>
+          <span class="proof-status">Learning roadmap · In progress</span>
+        </article>
+        <article class="glass card proof-card">
+          <span class="proof-kicker">Certificates &amp; recognition</span>
+          <h3>Certifications &amp; achievements</h3>
+          <p>I haven't listed certificates, awards, or hackathon results yet. Verified credentials can be added here as I complete them.</p>
+          <div class="empty-proof">No verified certificates or awards published yet.</div>
+        </article>
+        <article class="glass card proof-card">
+          <span class="proof-kicker">Collaboration</span>
+          <h3>Feedback &amp; testimonials</h3>
+          <p>This space is reserved for feedback from real collaborators, mentors, or project partners—with their permission.</p>
+          <div class="empty-proof">No testimonials published yet.</div>
+        </article>
+      </div>
+
+      <div class="glass card milestones-resume">
+        <div>
+          <span class="proj-tag">Resume</span>
+          <h3>A concise overview of my current skills and builds</h3>
+          <p class="milestones-resume-sub">Download the companion PDF resume.</p>
+        </div>
+        <button type="button" class="btn primary" id="milestones-resume-btn" data-resume-trigger aria-haspopup="dialog">Download PDF</button>
+      </div>
+    </section>
+
     <!-- Journey -->
     <section id="journey">
-      <span class="section-eyebrow rv" style="transition-delay: 0ms;">Roadmap</span>
-      <h2 class="rv" style="transition-delay: 75ms;">Journey</h2>
+      <div class="skills-head">
+        <div>
+          <span class="section-eyebrow rv" style="transition-delay: 0ms;">Roadmap</span>
+          <h2 class="rv" style="transition-delay: 75ms;">Journey</h2>
+          <p class="hint rv" style="transition-delay: 150ms;">Academic foundation, self-taught bridge work, and my current study sprint.</p>
+        </div>
+      </div>
+
       <div class="journey-grid">
         <ol class="timeline" id="timeline">
           <span class="timeline-fill" id="timeline-fill" aria-hidden="true" style="transform: scaleY(0);"></span>
@@ -384,44 +465,6 @@
             </li>
           </ul>
         </aside>
-      </div>
-    </section>
-
-
-    <section id="milestones">
-      <span class="section-eyebrow rv">Proof & progress</span>
-      <h2 class="rv">Building in public</h2>
-      <p class="hint rv">A transparent snapshot of what is published, what is in progress, and what I am working toward next.</p>
-      <div class="proof-grid">
-        <article class="glass card proof-card">
-          <span class="proof-kicker">Code & repositories</span><h3 style="margin-top:.55rem">Find me on GitHub</h3>
-          <p>Explore my public repositories and contribution history. Individual project links will be added as each build is published.</p>
-          <a class="proof-link" href="https://github.com/abhinavrajput756-hue?tab=repositories" target="_blank" rel="noopener noreferrer">Browse repositories ↗</a>
-          <a class="proof-link" href="https://github.com/abhinavrajput756-hue?tab=overview" target="_blank" rel="noopener noreferrer">View profile activity ↗</a>
-        </article>
-        <article class="glass card proof-card">
-          <span class="proof-kicker">Next milestones</span><h3 style="margin-top:.55rem">What I'm working toward</h3>
-          <ul class="milestone-list">
-            <li>Publish the Student Dataset &amp; Grade Analyzer with a README and sample dataset.</li>
-            <li>Complete and document the C Memory &amp; Algorithms Workbench.</li>
-            <li>Turn the CU Study &amp; GPA Planner concept into a tested browser tool.</li>
-            <li>Build a documented AI-assisted workflow project.</li>
-          </ul><span class="proof-status">Learning roadmap · In progress</span>
-        </article>
-        <article class="glass card proof-card">
-          <span class="proof-kicker">Certificates & recognition</span><h3 style="margin-top:.55rem">Certifications &amp; achievements</h3>
-          <p>I haven't listed certificates, awards, or hackathon results yet. Verified credentials can be added here as I complete them.</p>
-          <div class="empty-proof">No verified certificates or awards published yet.</div>
-        </article>
-        <article class="glass card proof-card">
-          <span class="proof-kicker">Collaboration</span><h3 style="margin-top:.55rem">Feedback &amp; testimonials</h3>
-          <p>This space is reserved for feedback from real collaborators, mentors, or project partners—with their permission.</p>
-          <div class="empty-proof">No testimonials published yet.</div>
-        </article>
-      </div>
-      <div class="glass card" style="margin-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
-        <div><span class="proj-tag">Resume</span><h3 style="margin-top:.4rem">A concise overview of my current skills and builds</h3><p style="color:var(--muted);font-size:.88rem">Download the companion PDF resume.</p></div>
-        <a class="btn primary" href="Abhinav_Singh_Resume.pdf" download="Abhinav_Singh_Resume.pdf">Download PDF</a>
       </div>
     </section>
 
@@ -484,6 +527,7 @@
             <span>Compose in Gmail</span>
           </button>
         </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
 
       <div class="social-row" aria-label="Social links">
@@ -506,7 +550,10 @@
       <p id="pm-desc"></p>
       <ul class="pm-list" id="pm-points"></ul>
       <div class="pm-stack" id="pm-stack"></div>
-      <button type="button" class="btn primary" id="pm-collab">Discuss this build</button>
+      <div class="pm-actions">
+        <button type="button" class="btn primary" id="pm-collab">Discuss this build</button>
+        <a class="btn glass" id="pm-repo" href="https://github.com/abhinavrajput756-hue/banking-simulation-system" target="_blank" rel="noopener noreferrer" hidden>GitHub Repo ↗</a>
+      </div>
     </div>
   </div>
 
@@ -555,26 +602,5 @@
     </div>
   </div>
 
-  <div class="modal">
-        <div class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="sk-name">
-          <button type="button" class="x" aria-label="Close">×</button>
-          <div class="ring">
-            <svg viewBox="0 0 100 100">
-              <defs>
-                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#f5e5b8"></stop>
-                  <stop offset="1" stop-color="#c28a58"></stop>
-                </linearGradient>
-              </defs>
-              <circle class="bg" cx="50" cy="50" r="42"></circle>
-              <circle class="fg" cx="50" cy="50" r="42" style="stroke-dasharray: 263.894;"></circle>
-            </svg>
-            <b id="sk-pct">0%</b>
-          </div>
-          <h3 id="sk-name"></h3>
-          <p id="sk-text"></p>
-        </div></div>
-
-  
   <script src="script.js" defer></script>
 </body></html>
