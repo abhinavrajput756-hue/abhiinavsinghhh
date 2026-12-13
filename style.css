@@ -1777,3 +1777,7 @@
 .form-status:empty{margin-top:0;min-height:0}
 .form-status.ok{color:#5eead4}
 .form-status.err{color:#f87171}
+
+
+/* Completed project status */
+.proj-status.is-complete { color:#8fe3c2; background:rgba(44,176,132,.13); border:1px solid rgba(80,210,160,.28); }
