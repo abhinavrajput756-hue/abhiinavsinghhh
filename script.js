@@ -191,7 +191,7 @@
           id: 3,
           cat: 'systems',
           tag: '04 / Simulation & Code',
-          status: 'Ready to Push',
+          status: 'Completed',
           title: 'Banking Simulation System',
           summary: 'A structured banking simulation modeling customer accounts, deposits, withdrawals, balance checks, and clean transaction workflows.',
           stack: ['Simulation', 'Accounts', 'Transactions', 'GitHub'],
