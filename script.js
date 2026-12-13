@@ -147,14 +147,16 @@
           id: 0,
           cat: 'data',
           tag: '01 / Data Science',
-          status: 'In Progress',
+          status: 'Completed',
           title: 'Student Dataset & Grade Analyzer',
-          summary: 'A Python CLI and notebook utility that cleans CSV academic records, computes summary statistics, and highlights attendance-score trends.',
-          stack: ['Python', 'Statistics', 'CSV', 'Data Analysis'],
+          summary: 'A Streamlit-powered student analytics dashboard that imports CSV and Excel files, cleans academic records, visualizes performance, identifies students needing attention, and exports analysis reports.',
+          stack: ['Python', 'Streamlit', 'Pandas', 'Plotly', 'CSV / Excel'],
+          repoUrl: 'https://github.com/abhinavrajput756-hue/student-grade-analyzer',
+          liveDemoUrl: 'https://sgrade-analyzer.streamlit.app/',
           points: [
-            'Applies mean, median, variance, and correlation formulas learned alongside BCA coursework.',
-            'Automates missing-value detection and formats clean summary reports in the terminal.',
-            'Serves as my bridge project before moving into Pandas and Matplotlib visualizations.'
+            'Imports and validates student records from CSV and Excel files, with helpful data-quality feedback.',
+            'Interactive dashboard with score distributions, grade composition, attendance trends, and student risk indicators.',
+            'Includes a student explorer, configurable pass and attendance thresholds, and downloadable analysis reports.'
           ]
         },
         {
@@ -282,6 +284,11 @@
         document.getElementById('pm-points').innerHTML = p.points.map((pt) => `<li>${pt}</li>`).join('');
         document.getElementById('pm-stack').innerHTML = p.stack.map((st) => `<span>${st}</span>`).join('');
         const repoLink = document.getElementById('pm-repo');
+        const liveLink = document.getElementById('pm-live');
+        if (liveLink) {
+          if (p.liveDemoUrl) { liveLink.href = p.liveDemoUrl; liveLink.hidden = false; }
+          else { liveLink.removeAttribute('href'); liveLink.hidden = true; }
+        }
         if (repoLink) {
           if (p.repoUrl) {
             repoLink.href = p.repoUrl;
