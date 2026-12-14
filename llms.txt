@@ -1,0 +1,21 @@
+# Abhinav Singh — BCA (Data Science) Portfolio
+
+> Personal portfolio website of Abhinav Singh, a BCA (Data Science) student at Chandigarh University (2026–2030), showcasing projects, technical skills (Python, C, HTML/CSS/JavaScript, Git, data analysis, AI workflows), interactive browser demos, resume, and availability for internships, freelance work, and collaboration.
+
+## Core Sections
+
+- [Home & Overview](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#top): Hero introduction, interactive Python snippet, and availability status.
+- [About](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#about): Background at Chandigarh University, self-taught mathematics bridge, and core focus pillars.
+- [Skills](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#skills): Interactive filterable skill set across Python, C, Web Design, Data Science, Git/GitHub, and AI/Prompt Engineering.
+- [Projects](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#projects): Featured builds including Student Dataset & Grade Analyzer, C Memory & Algorithms Workbench, CU Study & GPA Planner Utility, and Banking Simulation System.
+- [AI Lab](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#ai-workflow): Interactive prompt builder and human-in-the-loop review checklist.
+- [Live Data Sandbox](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#datalab): Browser-based descriptive statistics playground (mean, median, standard deviation, peak value).
+- [Milestones](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#milestones): Public GitHub activity, learning roadmap, and downloadable PDF resume.
+- [Journey](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#journey): Academic timeline and current quarterly study sprint.
+- [Contact](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#contact): Direct contact form, Gmail compose link, and one-click email copy (`abhinavrajput756@gmail.com`).
+
+## Featured Repositories & Profiles
+
+- [Banking Simulation System (GitHub)](https://github.com/abhinavrajput756-hue/banking-simulation-system): Banking simulation modeling customer accounts, deposits, withdrawals, balance checks, and transaction workflows.
+- [GitHub Profile](https://github.com/abhinavrajput756-hue): Public repositories and contribution history.
+- [LinkedIn Profile](https://www.linkedin.com/in/abhinav-singh-b3697b421/): Professional profile and academic background.

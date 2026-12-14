@@ -118,13 +118,17 @@ app.post('/api/contact', async (req, res) => {
   const smtpSecure = smtpSecureEnv
     ? smtpSecureEnv.toLowerCase() === 'true'
     : smtpPort === 465;
-  const smtpUser = cleanEnv(process.env.SMTP_USER);
+  const rawSmtpUser = cleanEnv(process.env.SMTP_USER);
   const rawSmtpPass = cleanEnv(process.env.SMTP_PASS);
   const isGmailHost = /gmail\.com$|googlemail\.com$/i.test(smtpHost);
-  const looksLikeSpacedAppPass = /^[a-z0-9]{4}(?:\s+[a-z0-9]{4}){3}$/i.test(rawSmtpPass);
+  const smtpUser =
+    isGmailHost && rawSmtpUser && !rawSmtpUser.includes('@')
+      ? `${rawSmtpUser}@gmail.com`
+      : rawSmtpUser;
+  const looksLikeFormattedAppPass = /^[a-z0-9]{4}(?:[\s\u00A0-]+[a-z0-9]{4}){3}$/i.test(rawSmtpPass);
   const smtpPass =
-    isGmailHost || looksLikeSpacedAppPass
-      ? rawSmtpPass.replace(/\s+/g, '')
+    isGmailHost || looksLikeFormattedAppPass
+      ? rawSmtpPass.replace(/[\s\u00A0-]+/g, '')
       : rawSmtpPass;
   const recipient = cleanEnv(process.env.CONTACT_TO_EMAIL) || 'abhinavrajput756@gmail.com';
 
@@ -162,9 +166,6 @@ app.post('/api/contact', async (req, res) => {
 
     return res.status(200).json({ ok: true, message: 'Message sent successfully.' });
   } catch (err) {
-    const errCode = err?.code || err?.responseCode || 'UNKNOWN_ERROR';
-    console.warn('SMTP delivery failed:', errCode);
-
     if (err?.code === 'EAUTH' || err?.responseCode === 535) {
       return res.status(502).json({
         ok: false,

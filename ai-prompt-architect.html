@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompt Architect | Abhinav Singh</title>
+  <meta name="description" content="Interactive HTML, CSS, and JavaScript module for structuring and optimizing LLM prompts with clear roles, context, constraints, and output formats.">
+  <meta name="theme-color" content="#08090d">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308090d' stroke='%23d4af37' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23d4af37'%3EAS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08090d;
+      --card: rgba(18, 20, 28, 0.65);
+      --gold: #d4af37;
+      --gold-bright: #f5e5b8;
+      --emerald: #6ee7b7;
+      --text: #f4f0e8;
+      --muted: #9fa5b8;
+      --edge: rgba(212, 175, 55, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 70% 45% at 15% 0%, rgba(28, 43, 92, 0.48), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 88% 15%, rgba(212, 175, 55, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font: 400 0.98rem/1.6 'Figtree', system-ui, -apple-system, sans-serif;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--edge);
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .status-live {
+      font: 500 0.75rem 'JetBrains Mono', monospace;
+      color: var(--emerald);
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(110, 231, 183, 0.12);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font: 600 0.75rem 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+    }
+
+    h1 {
+      font: 800 clamp(2rem, 4.5vw, 2.9rem)/1.08 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.65rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 44rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .preset-btn {
+      cursor: pointer;
+      padding: 0.48rem 0.92rem;
+      border-radius: 999px;
+      border: 1px solid var(--edge);
+      background: rgba(18, 20, 28, 0.55);
+      color: var(--text);
+      font: 500 0.84rem 'Figtree', sans-serif;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-bright);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--edge);
+      border-radius: 24px;
+      padding: 1.5rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.36);
+    }
+
+    .card-title {
+      font: 700 1.15rem 'Bricolage Grotesque', sans-serif;
+      margin-bottom: 1rem;
+    }
+
+    .fields {
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .field label {
+      display: block;
+      font: 500 0.82rem 'JetBrains Mono', monospace;
+      color: var(--gold-bright);
+      margin-bottom: 0.35rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea,
+    .output-area {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(8, 9, 13, 0.72);
+      color: var(--text);
+      padding: 0.75rem 0.9rem;
+      font: 400 0.92rem/1.5 'Figtree', sans-serif;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus,
+    .output-area:focus {
+      border-color: var(--gold);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .output-area {
+      min-height: 360px;
+      resize: vertical;
+      font: 400 0.82rem/1.6 'JetBrains Mono', monospace;
+      color: #e9e4d7;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin: 0.85rem 0 1.1rem;
+      font: 500 0.78rem 'JetBrains Mono', monospace;
+      color: var(--muted);
+    }
+
+    .metrics b {
+      color: var(--gold-bright);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .btn {
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 0.72rem 1.3rem;
+      font: 600 0.88rem 'Figtree', sans-serif;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e4c988, #c28a58);
+      color: #08090d;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--edge);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .copy-msg {
+      margin-top: 0.75rem;
+      min-height: 1.2rem;
+      font-size: 0.84rem;
+      color: var(--emerald);
+    }
+
+    @media (max-width: 860px) {
+      .grid,
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <a class="back-link" href="index.html#projects">← Back to Portfolio</a>
+      <span class="status-live">● Live Module</span>
+    </div>
+
+    <span class="eyebrow">02 / Web &amp; AI Tool</span>
+    <h1>AI Prompt Architect</h1>
+    <p class="lead">Structure high-clarity LLM prompts with explicit persona, context, constraints, and output formats—ready to paste into any model.</p>
+
+    <div class="presets" role="group" aria-label="Starter presets">
+      <button type="button" class="preset-btn active" data-preset="data">CSV Data Analysis</button>
+      <button type="button" class="preset-btn" data-preset="code">Code Review &amp; Refactor</button>
+      <button type="button" class="preset-btn" data-preset="study">Exam Concept Breakdown</button>
+      <button type="button" class="preset-btn" data-preset="aero">Telemetry &amp; Modeling</button>
+    </div>
+
+    <div class="grid">
+      <section class="glass-card" aria-label="Prompt builder inputs">
+        <h2 class="card-title">Prompt Blueprint</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="p-role">Role / Persona</label>
+            <input id="p-role" type="text" placeholder="e.g. Senior Python Data Analyst">
+          </div>
+          <div class="field">
+            <label for="p-task">Primary Objective</label>
+            <textarea id="p-task" rows="3" placeholder="What exact outcome do you need?"></textarea>
+          </div>
+          <div class="field">
+            <label for="p-context">Background &amp; Inputs</label>
+            <textarea id="p-context" rows="3" placeholder="Dataset schema, codebase stack, or audience context"></textarea>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="p-format">Output Format</label>
+              <select id="p-format">
+                <option value="Structured Markdown sections with summary table">Structured Markdown + Table</option>
+                <option value="Step-by-step numbered implementation guide">Step-by-Step Guide</option>
+                <option value="Clean commented code block + brief trade-off notes">Code + Trade-Off Notes</option>
+                <option value="Concise bullet checklist (under 200 words)">Concise Bullet Checklist</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p-tone">Tone &amp; Rigor</label>
+              <select id="p-tone">
+                <option value="Direct, technical, and evidence-based">Direct &amp; Technical</option>
+                <option value="Beginner-friendly with clear analogies">Beginner-Friendly</option>
+                <option value="Critical reviewer flagging edge cases first">Critical Reviewer</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-constraints">Constraints &amp; Verification Rules</label>
+            <textarea id="p-constraints" rows="2" placeholder="e.g. Do not invent columns; flag missing values explicitly"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card" aria-label="Generated prompt output">
+        <h2 class="card-title">Assembled Prompt</h2>
+        <textarea id="p-output" class="output-area" readonly aria-live="polite"></textarea>
+        <div class="metrics">
+          <span>Words: <b id="m-words">0</b></span>
+          <span>Chars: <b id="m-chars">0</b></span>
+          <span>Est. Tokens: <b id="m-tokens">~0</b></span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copy-btn">Copy Prompt</button>
+          <button type="button" class="btn btn-ghost" id="reset-btn">Clear Fields</button>
+        </div>
+        <p class="copy-msg" id="copy-msg" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        data: {
+          role: 'Senior Python & Data Science Engineer',
+          task: 'Clean a raw student attendance and exam-score CSV/XLSX dataset, compute mean, median, standard deviation, and attendance correlation, and highlight anomalies.',
+          context: 'Dataset contains student_id, attendance_pct, internal_marks, and final_score with occasional missing values and duplicate rows.',
+          format: 'Structured Markdown sections with summary table',
+          tone: 'Direct, technical, and evidence-based',
+          constraints: 'Use clean pandas code, explain every cleaning assumption, and do not fabricate statistics.'
+        },
+        code: {
+          role: 'Principal Systems & Web Engineer',
+          task: 'Audit the provided code for logic bugs, edge cases, and maintainability improvements without changing the public interface.',
+          context: 'Vanilla HTML/CSS/JavaScript static site deployed on GitHub Pages with mobile and desktop visitors.',
+          format: 'Clean commented code block + brief trade-off notes',
+          tone: 'Critical reviewer flagging edge cases first',
+          constraints: 'List bugs by severity first, keep dependencies at zero, and verify keyboard accessibility.'
+        },
+        study: {
+          role: 'Patient Applied Mathematics & CS Tutor',
+          task: 'Explain conditional probability and Bayes theorem with a visual step-by-step example and a 15-line Python simulation.',
+          context: 'BCA Data Science student bridging from a non-Maths Class 12 background.',
+          format: 'Step-by-step numbered implementation guide',
+          tone: 'Beginner-friendly with clear analogies',
+          constraints: 'Define every symbol before using it and end with 2 self-check practice questions.'
+        },
+        aero: {
+          role: 'Motorsport Aerodynamics & Telemetry Analyst',
+          task: 'Outline a Python simulation comparing front/rear wing downforce-to-drag ratios across ride heights and corner speeds.',
+          context: 'Preparing a computational modeling prototype and telemetry chart for an IIT Bombay hackathon.',
+          format: 'Structured Markdown sections with summary table',
+          tone: 'Direct, technical, and evidence-based',
+          constraints: 'State physical simplifying assumptions clearly and include realistic baseline Cl/Cd ranges.'
+        }
+      };
+
+      const roleEl = document.getElementById('p-role');
+      const taskEl = document.getElementById('p-task');
+      const contextEl = document.getElementById('p-context');
+      const formatEl = document.getElementById('p-format');
+      const toneEl = document.getElementById('p-tone');
+      const constraintsEl = document.getElementById('p-constraints');
+      const outputEl = document.getElementById('p-output');
+      const mWords = document.getElementById('m-words');
+      const mChars = document.getElementById('m-chars');
+      const mTokens = document.getElementById('m-tokens');
+      const copyBtn = document.getElementById('copy-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const copyMsg = document.getElementById('copy-msg');
+
+      function buildPrompt() {
+        const parts = [
+          `# Role\nAct as a ${roleEl.value.trim() || 'domain expert'}.`,
+          `# Objective\n${taskEl.value.trim() || '[Describe the exact task you want completed]'}`,
+          `# Context & Inputs\n${contextEl.value.trim() || '[Provide relevant background, data schema, or constraints]'}`,
+          `# Constraints & Verification\n- Tone: ${toneEl.value}\n- Rules: ${constraintsEl.value.trim() || 'Be explicit about assumptions and avoid fabricated facts.'}\n- If critical details are missing, list clarifying questions before answering.`,
+          `# Output Format\nDeliver the answer as: ${formatEl.value}.`
+        ];
+        const text = parts.join('\n\n');
+        outputEl.value = text;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        mWords.textContent = String(words);
+        mChars.textContent = String(text.length);
+        mTokens.textContent = '~' + Math.max(1, Math.round(text.length / 4));
+      }
+
+      function applyPreset(key) {
+        const p = PRESETS[key];
+        if (!p) return;
+        roleEl.value = p.role;
+        taskEl.value = p.task;
+        contextEl.value = p.context;
+        formatEl.value = p.format;
+        toneEl.value = p.tone;
+        constraintsEl.value = p.constraints;
+        buildPrompt();
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyPreset(btn.dataset.preset);
+          copyMsg.textContent = '';
+        });
+      });
+
+      [roleEl, taskEl, contextEl, formatEl, toneEl, constraintsEl].forEach((el) => {
+        el.addEventListener('input', buildPrompt);
+        el.addEventListener('change', buildPrompt);
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const val = outputEl.value;
+        let ok = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(val);
+            ok = true;
+          } catch {}
+        }
+        if (!ok) {
+          outputEl.select();
+          try { ok = document.execCommand('copy'); } catch {}
+        }
+        copyMsg.textContent = ok ? 'Prompt copied to clipboard.' : 'Select and copy the prompt above.';
+      });
+
+      resetBtn.addEventListener('click', () => {
+        roleEl.value = '';
+        taskEl.value = '';
+        contextEl.value = '';
+        constraintsEl.value = '';
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        copyMsg.textContent = '';
+        buildPrompt();
+      });
+
+      applyPreset('data');
+    })();
+  </script>
+</body>
+</html>

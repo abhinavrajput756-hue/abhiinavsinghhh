@@ -146,65 +146,138 @@
         {
           id: 0,
           cat: 'data',
-          tag: '01 / Data Science',
-          status: 'Completed',
-          title: 'Student Dataset & Grade Analyzer',
-          summary: 'A Streamlit-powered student analytics dashboard that imports CSV and Excel files, cleans academic records, visualizes performance, identifies students needing attention, and exports analysis reports.',
-          stack: ['Python', 'Streamlit', 'Pandas', 'Plotly', 'CSV / Excel'],
-          repoUrl: 'https://github.com/abhinavrajput756-hue/student-grade-analyzer',
-          liveDemoUrl: 'https://sgrade-analyzer.streamlit.app/',
+          stage: 'completed',
+          statusTone: 'live',
+          tag: '01 / Data & Python',
+          status: '● Live',
+          title: 'GradeLens (Student Grade Analyzer 2.0)',
+          summary: 'Automated Python & Streamlit web app that cleans CSV/XLSX student records and generates attendance-performance statistics.',
+          stack: ['Python', 'Streamlit', 'CSV/XLSX', 'Statistics'],
+          repoUrl: 'https://sgrade-analyzer.streamlit.app',
+          repoLabel: 'Open Live App ↗',
+          demoAnchor: '#datalab',
+          demoLabel: 'Try Data Sandbox →',
           points: [
-            'Imports and validates student records from CSV and Excel files, with helpful data-quality feedback.',
-            'Interactive dashboard with score distributions, grade composition, attendance trends, and student risk indicators.',
-            'Includes a student explorer, configurable pass and attendance thresholds, and downloadable analysis reports.'
+            'Ingests and cleans raw CSV and XLSX academic sheets automatically with missing-value checks.',
+            'Computes descriptive statistics and surfaces attendance-to-performance correlations visually.',
+            'Deployed live on Streamlit Cloud at sgrade-analyzer.streamlit.app for instant browser analysis.'
           ]
         },
         {
           id: 1,
-          cat: 'systems',
-          tag: '02 / Systems & C',
-          status: 'Active Lab',
-          title: 'C Memory & Algorithms Workbench',
-          summary: 'A structured repository of C programs exploring pointers, dynamic memory allocation, arrays, and classic sorting/searching routines.',
-          stack: ['C', 'Pointers', 'CLI', 'Git'],
+          cat: 'web',
+          stage: 'completed',
+          statusTone: 'live',
+          tag: '02 / Web & AI Tool',
+          status: '● Live',
+          title: 'AI Prompt Architect',
+          summary: 'Interactive HTML/CSS/JS module for structuring, refining, and optimizing reusable LLM prompts with clear roles, context, and constraints.',
+          stack: ['HTML', 'CSS', 'JavaScript', 'Prompting'],
+          repoUrl: 'ai-prompt-architect.html',
+          repoLabel: 'Launch Module ↗',
+          sameTab: true,
           points: [
-            'Demystifies stack vs. heap memory, string handling, and modular header organization.',
-            'Benchmarks iterative vs. recursive approaches on small datasets.',
-            'Version-controlled cleanly with Git commits pushed to GitHub.'
+            'Breaks complex tasks into structured Role, Objective, Context, Constraints, and Output Format blocks.',
+            'Includes instant starter presets, live character/token estimation, and one-click clipboard export.',
+            'Built in pure vanilla HTML, CSS, and JavaScript with zero external dependencies for GitHub Pages.'
           ]
         },
         {
           id: 2,
-          cat: 'web',
-          tag: '03 / Prototype',
-          status: 'Concept & Build',
-          title: 'CU Study & GPA Planner Utility',
-          summary: 'A fast, lightweight browser calculator designed for semester credit tracking, target SGPA estimation, and daily study sprints.',
-          stack: ['JavaScript', 'LocalStorage', 'Responsive UI'],
+          cat: 'systems',
+          stage: 'completed',
+          statusTone: 'built',
+          tag: '03 / Systems & Hardware',
+          status: '✓ Built',
+          title: 'Android PC Touch Control Deck',
+          summary: 'Repurposed secondary Android phone turned into a low-latency Windows macro and control deck using ADB and the PhoneBox desktop agent.',
+          stack: ['Android', 'ADB', 'PhoneBox', 'Windows'],
+          repoUrl: 'https://github.com/abhinavrajput756-hue?tab=repositories',
+          repoLabel: 'GitHub Profile ↗',
           points: [
-            'Calculates weighted semester GPA instantly with zero page reloads.',
-            'Persists subject targets locally in the browser using LocalStorage.',
-            'Designed with tactile dark-mode glass cards for late-night study sessions.'
+            'Repurposes spare Android hardware into a dedicated touch macro pad over low-latency ADB bridge.',
+            'Pairs with the PhoneBox desktop agent on Windows for fast shortcut execution and media/app control.',
+            'Eliminates recurring software subscriptions by running a lightweight local workstation workflow.'
           ]
         },
         {
           id: 3,
           cat: 'systems',
+          stage: 'completed',
+          statusTone: 'built',
           tag: '04 / Simulation & Code',
-          status: 'Completed',
+          status: '✓ Built',
           title: 'Banking Simulation System',
-          summary: 'A structured banking simulation modeling customer accounts, deposits, withdrawals, balance checks, and clean transaction workflows.',
+          summary: 'Structured banking simulation modeling customer accounts, deposits, withdrawals, balance checks, and clean transaction workflows.',
           stack: ['Simulation', 'Accounts', 'Transactions', 'GitHub'],
           repoUrl: 'https://github.com/abhinavrajput756-hue/banking-simulation-system',
+          repoLabel: 'GitHub Repo ↗',
           points: [
             'Models core banking operations including account creation, deposits, withdrawals, and balance validation.',
             'Tracks transaction workflows cleanly with structured state updates and edge-case checks for invalid amounts or insufficient funds.',
             'Organized as a version-controlled GitHub repository ready for ongoing testing, documentation, and feature iterations.'
           ]
+        },
+        {
+          id: 4,
+          cat: 'data',
+          stage: 'queue',
+          statusTone: 'queue-status',
+          tag: 'Concept 01 / Local AI',
+          status: '◇ Concept',
+          eta: 'Concept only',
+          title: 'Voice-Controlled Desktop Assistant',
+          summary: 'Concept for a modular local assistant that would chain open-source STT, LLM function-calling, and neural TTS.',
+          stack: ['Python', 'Local STT', 'LLM Tools', 'Neural TTS'],
+          points: [
+            'Early-stage concept—not built yet; currently outlining the architecture and module boundaries.',
+            'Planned pipeline would connect open-source speech-to-text with local LLM tool-calling for desktop commands.',
+            'Intended to return spoken responses through neural text-to-speech once development starts.'
+          ]
+        },
+        {
+          id: 5,
+          cat: 'data',
+          stage: 'queue',
+          statusTone: 'queue-status',
+          tag: 'Concept 02 / Aero Sim',
+          status: '◇ Concept',
+          eta: 'Concept only',
+          title: 'Applied Aerodynamics & Downforce Sim',
+          summary: 'Early concept for computational modeling and telemetry visualization exploring F1 downforce principles for hackathon prep.',
+          stack: ['Python', 'Aero Modeling', 'Telemetry', 'Hackathon'],
+          points: [
+            'Early-stage concept—not built yet; planned as an exploration ahead of IIT Bombay hackathon prep.',
+            'Idea centers on modeling downforce-to-drag trade-offs, ride-height sensitivity, and cornering grip curves.',
+            'Would visualize simulated telemetry overlays and parameter sweeps once implemented in Python.'
+          ]
+        },
+        {
+          id: 6,
+          cat: 'systems',
+          stage: 'queue',
+          statusTone: 'queue-status',
+          tag: 'Concept 03 / Embedded IoT',
+          status: '◇ Concept',
+          eta: 'Concept only',
+          title: 'ESP32 OLED & NFC Smart Node',
+          summary: 'Early hardware concept for a microcontroller-driven desktop telemetry display paired with NFC trigger tags.',
+          stack: ['ESP32', 'C/C++', 'OLED', 'NFC'],
+          points: [
+            'Early-stage hardware concept—not built or wired yet.',
+            'Planned to use an ESP32 driving a compact desktop OLED panel for study timers and live system stats.',
+            'Intended to pair with programmable NFC tags to trigger quick workspace shortcuts once components are assembled.'
+          ]
         }
       ];
 
-      const projectsGrid = document.getElementById('projects-grid');
+      const projectsSections = document.getElementById('projects-sections');
+      const completedGroup = document.getElementById('completed-projects-group');
+      const completedGrid = document.getElementById('projects-completed-grid');
+      const completedCount = document.getElementById('completed-projects-count');
+      const otherGroup = document.getElementById('other-projects-group');
+      const otherGrid = document.getElementById('projects-other-grid');
+      const otherCount = document.getElementById('other-projects-count');
       const projModal = document.getElementById('proj-modal');
       let lastProjCard = null;
 
@@ -232,35 +305,78 @@
 
       bindCardTilt(document);
 
-
       function renderProjectPreview(p) {
-        if (p.id === 0) return `<div class="project-preview" aria-label="Illustrative data dashboard concept"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> DATA SNAPSHOT</div><div class="preview-metrics"><span><b>CSV</b>Input</span><span><b>μ</b>Mean</span><span><b>↗</b>Trend</span></div><div class="preview-bars"><i style="height:38%"></i><i style="height:64%"></i><i style="height:50%"></i><i style="height:82%"></i><i style="height:69%"></i><i style="height:94%"></i></div></div>`;
-        if (p.id === 1) return `<div class="project-preview" aria-label="Illustrative C code concept"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> memory_lab.c</div><div class="preview-code"><em>int</em> main(void) {<br>  int *values = malloc(n * sizeof(int));<br>  if (!values) return 1;<br>  <em>/* practise, test, learn */</em><br>  free(values);<br>}</div></div>`;
-        if (p.id === 3) return `<div class="project-preview" aria-label="Illustrative banking simulation concept"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> BANKING SIM</div><div class="preview-metrics"><span><b>ACCT</b>Ledger</span><span><b>+₹</b>Deposit</span><span><b>-₹</b>Withdraw</span></div><div class="preview-code"><em>TXN</em> #1042 • status: <em>VERIFIED</em><br>balance = prev + deposit - withdraw;</div></div>`;
-        return `<div class="project-preview" aria-label="Illustrative study planner concept"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> STUDY PLANNER</div><div class="preview-gpa"><span><b>SGPA</b>Target</span><span><b>5</b>Subjects</span><span><b>Weekly</b>Plan</span></div></div>`;
+        if (p.id === 0) return `<div class="project-preview" aria-label="GradeLens preview"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> GRADELENS 2.0</div><div class="preview-metrics"><span><b>CSV/XLS</b>Auto-Clean</span><span><b>μ / σ</b>Stats</span><span><b>↗</b>Attendance</span></div><div class="preview-bars"><i style="height:42%"></i><i style="height:68%"></i><i style="height:56%"></i><i style="height:84%"></i><i style="height:74%"></i><i style="height:95%"></i></div></div>`;
+        if (p.id === 1) return `<div class="project-preview" aria-label="AI Prompt Architect preview"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> prompt_architect.html</div><div class="preview-code"><em>ROLE</em>: Senior Data Analyst<br><em>CONTEXT</em>: Clean student marks CSV<br><em>FORMAT</em>: Table + 3 key insights</div></div>`;
+        if (p.id === 2) return `<div class="project-preview" aria-label="Android PC Touch Control Deck preview"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> ADB + PHONEBOX DECK</div><div class="preview-metrics"><span><b>ADB</b>USB Bridge</span><span><b>&lt;15ms</b>Latency</span><span><b>WIN</b>Macros</span></div></div>`;
+        if (p.id === 3) return `<div class="project-preview" aria-label="Banking Simulation System preview"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> BANKING SIM</div><div class="preview-metrics"><span><b>ACCT</b>Ledger</span><span><b>+₹</b>Deposit</span><span><b>-₹</b>Withdraw</span></div><div class="preview-code"><em>TXN</em> #1042 • status: <em>VERIFIED</em><br>balance = prev + deposit - withdraw;</div></div>`;
+        if (p.id === 4) return `<div class="project-preview" aria-label="Voice Assistant concept diagram"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> CONCEPT · VOICE PIPELINE</div><div class="preview-metrics"><span><b>STT</b>Planned</span><span><b>LLM</b>Tools</span><span><b>TTS</b>Neural</span></div></div>`;
+        if (p.id === 5) return `<div class="project-preview" aria-label="Aerodynamics simulation concept diagram"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> CONCEPT · F1 AERO SIM</div><div class="preview-metrics"><span><b>Cl/Cd</b>Model</span><span><b>Down</b>Force</span><span><b>IITB</b>Idea</span></div></div>`;
+        return `<div class="project-preview" aria-label="ESP32 OLED and NFC concept diagram"><div class="preview-top"><span class="preview-dots"><i></i><i></i><i></i></span> CONCEPT · ESP32 NODE</div><div class="preview-metrics"><span><b>ESP32</b>MCU</span><span><b>OLED</b>Display</span><span><b>NFC</b>Tags</span></div></div>`;
       }
 
-      function renderProjects(cat = 'all') {
-        if (!projectsGrid) return;
-        const list = cat === 'all' ? projects : projects.filter((p) => p.cat === cat);
-        projectsGrid.innerHTML = list.map((p) => `
-          <article class="glass card proj" data-tilt data-pid="${p.id}" tabindex="0" role="button" aria-label="Inspect ${p.title}">
+      function renderProjectCard(p) {
+        const cardClass = p.stage === 'completed' ? 'glass card proj completed' : 'glass card proj queue';
+        const statusClass = `proj-status ${p.statusTone || ''}`.trim();
+        const directLinkHtml =
+          p.stage === 'completed' && p.repoUrl && !p.repoUrl.includes('?tab=repositories')
+            ? `<div class="proj-inline-links"><a class="proj-mini-link" href="${p.repoUrl}"${p.sameTab ? '' : ' target="_blank" rel="noopener noreferrer"'}>${p.repoLabel}</a></div>`
+            : '';
+        const rightMeta = p.eta
+          ? `<span class="proj-eta">${p.eta}</span>`
+          : `<span class="proj-cta">Details →</span>`;
+
+        return `
+          <article class="${cardClass}" data-tilt data-pid="${p.id}" tabindex="0" role="button" aria-label="Inspect ${p.title}">
             <div>
               <div class="proj-top">
                 <span class="proj-tag">${p.tag}</span>
-                <span class="proj-status">${p.status}</span>
+                <span class="${statusClass}">${p.status}</span>
               </div>
               ${renderProjectPreview(p)}
               <h3>${p.title}</h3>
               <p>${p.summary}</p>
+              ${directLinkHtml}
             </div>
             <div class="proj-foot">
               <small>${p.stack.join(' • ')}</small>
-              <span class="proj-cta">Details →</span>
+              ${rightMeta}
             </div>
           </article>
-        `).join('');
-        bindCardTilt(projectsGrid);
+        `;
+      }
+
+      function renderProjects(cat = 'all') {
+        if (!projectsSections) return;
+        const filtered =
+          cat === 'all'
+            ? projects
+            : cat === 'completed'
+              ? projects.filter((p) => p.stage === 'completed')
+              : cat === 'queue'
+                ? projects.filter((p) => p.stage === 'queue')
+                : projects.filter((p) => p.cat === cat);
+
+        const completedList = filtered.filter((p) => p.stage === 'completed');
+        const queueList = filtered.filter((p) => p.stage === 'queue');
+
+        if (completedGroup && completedGrid) {
+          completedGroup.hidden = completedList.length === 0;
+          completedGrid.innerHTML = completedList.map(renderProjectCard).join('');
+          if (completedCount) {
+            completedCount.textContent = `${completedList.length} ${completedList.length === 1 ? 'build' : 'builds'}`;
+          }
+          bindCardTilt(completedGrid);
+        }
+
+        if (otherGroup && otherGrid) {
+          otherGroup.hidden = queueList.length === 0;
+          otherGrid.innerHTML = queueList.map(renderProjectCard).join('');
+          if (otherCount) {
+            otherCount.textContent = `${queueList.length} ${queueList.length === 1 ? 'concept' : 'concepts'}`;
+          }
+          bindCardTilt(otherGrid);
+        }
       }
       renderProjects('all');
 
@@ -277,25 +393,41 @@
         if (!p || !projModal) return;
         lastProjCard = triggerEl;
         projModal.dataset.currentTitle = p.title;
-        document.getElementById('pm-tag').textContent = p.tag;
-        document.getElementById('pm-status').textContent = p.status;
+        document.getElementById('pm-tag').textContent = p.eta ? `${p.tag} · ${p.eta}` : p.tag;
+        const pmStatus = document.getElementById('pm-status');
+        pmStatus.textContent = p.status;
+        pmStatus.className = `proj-status ${p.statusTone || ''}`.trim();
         document.getElementById('pm-title').textContent = p.title;
         document.getElementById('pm-desc').textContent = p.summary;
         document.getElementById('pm-points').innerHTML = p.points.map((pt) => `<li>${pt}</li>`).join('');
         document.getElementById('pm-stack').innerHTML = p.stack.map((st) => `<span>${st}</span>`).join('');
         const repoLink = document.getElementById('pm-repo');
-        const liveLink = document.getElementById('pm-live');
-        if (liveLink) {
-          if (p.liveDemoUrl) { liveLink.href = p.liveDemoUrl; liveLink.hidden = false; }
-          else { liveLink.removeAttribute('href'); liveLink.hidden = true; }
-        }
         if (repoLink) {
           if (p.repoUrl) {
             repoLink.href = p.repoUrl;
+            repoLink.textContent = p.repoLabel || 'GitHub Repo ↗';
+            if (p.sameTab) {
+              repoLink.removeAttribute('target');
+              repoLink.removeAttribute('rel');
+            } else {
+              repoLink.target = '_blank';
+              repoLink.rel = 'noopener noreferrer';
+            }
             repoLink.hidden = false;
           } else {
             repoLink.removeAttribute('href');
             repoLink.hidden = true;
+          }
+        }
+        const demoBtn = document.getElementById('pm-demo');
+        if (demoBtn) {
+          if (p.demoAnchor) {
+            demoBtn.dataset.anchor = p.demoAnchor;
+            demoBtn.textContent = p.demoLabel || 'Try Live Demo →';
+            demoBtn.hidden = false;
+          } else {
+            delete demoBtn.dataset.anchor;
+            demoBtn.hidden = true;
           }
         }
         projModal.classList.add('open');
@@ -308,13 +440,15 @@
         if (restoreFocus && lastProjCard) lastProjCard.focus();
       }
 
-      if (projectsGrid) {
-        projectsGrid.addEventListener('click', (e) => {
+      if (projectsSections) {
+        projectsSections.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
           const card = e.target.closest('.proj');
           if (card) openProjectModal(+card.dataset.pid, card);
         });
 
-        projectsGrid.addEventListener('keydown', (e) => {
+        projectsSections.addEventListener('keydown', (e) => {
+          if (e.target.closest('a')) return;
           if (e.key === 'Enter' || e.key === ' ') {
             const card = e.target.closest('.proj');
             if (card) {
@@ -327,6 +461,17 @@
 
       if (projModal) {
         projModal.addEventListener('click', (e) => {
+          const demoTrigger = e.target.closest('#pm-demo');
+          if (demoTrigger && demoTrigger.dataset.anchor) {
+            e.preventDefault();
+            const target = document.querySelector(demoTrigger.dataset.anchor);
+            closeProjectModal(false);
+            if (target) {
+              target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+            }
+            return;
+          }
+
           const collabBtn = e.target.closest('#pm-collab');
           if (collabBtn) {
             e.preventDefault();
@@ -705,7 +850,7 @@
 
       document
         .querySelectorAll(
-          'section:not(.hero) h2, .section-eyebrow, .photo, .story > p, .facts, .pillar, .filter-bar, .hint, .chips, .exploring-strip, .projects-grid, .proof-grid, .milestones-resume, .timeline li, .sprint-card, .contact > p, .topic-pills, .contact form, .links'
+          'section:not(.hero) h2, .section-eyebrow, .photo, .story > p, .facts, .pillar, .filter-bar, .hint, .chips, .exploring-strip, .proj-sections, .proof-grid, .milestones-resume, .timeline li, .sprint-card, .contact > p, .topic-pills, .contact form, .links'
         )
         .forEach((el) => {
           const parent = el.parentElement;
@@ -876,10 +1021,23 @@
                 delivered = await sendViaStaticFallback({ name, email, subj, msg });
               } else {
                 const data = await res.json().catch(() => ({}));
-                if (!res.ok || !data.ok) {
-                  throw new Error(data.error || 'Could not send your message via SMTP right now.');
+                if (res.ok && data.ok) {
+                  delivered = true;
+                } else if (
+                  res.status === 502 ||
+                  res.status === 503 ||
+                  data.code === 'SMTP_NOT_CONFIGURED' ||
+                  data.code === 'SMTP_AUTH_FAILED' ||
+                  data.code === 'SMTP_SEND_FAILED'
+                ) {
+                  try {
+                    delivered = await sendViaStaticFallback({ name, email, subj, msg });
+                  } catch {
+                    throw new Error(data.error || 'Could not send your message via SMTP right now.');
+                  }
+                } else {
+                  throw new Error(data.error || 'Could not send your message right now.');
                 }
-                delivered = true;
               }
             } else {
               throw new Error('Open the site over HTTP/HTTPS to send messages directly.');
@@ -911,20 +1069,41 @@
         });
       }
 
-      // 11. Resume PDF Download / Modal Handlers
-      const copyEmailBtn = {
-        click() {
+      // 11. Copy Email & Resume PDF Download / Modal Handlers
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async () => {
           const emailAddr = 'abhinavrajput756@gmail.com';
-          const ta = document.createElement('textarea');
-          ta.value = emailAddr;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch {}
-          document.body.removeChild(ta);
-        }
-      };
+          let copied = false;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(emailAddr);
+              copied = true;
+            } catch {}
+          }
+          if (!copied) {
+            const ta = document.createElement('textarea');
+            ta.value = emailAddr;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { copied = document.execCommand('copy'); } catch {}
+            document.body.removeChild(ta);
+          }
+
+          const label = copyEmailBtn.querySelector('span');
+          if (copied) {
+            if (label) label.textContent = '✓ Copied!';
+            setFormStatus(`Copied ${emailAddr} to your clipboard.`, 'ok');
+            setTimeout(() => {
+              if (label) label.textContent = 'Copy email';
+            }, 2500);
+          } else {
+            setFormStatus(`Email: ${emailAddr}`, '');
+          }
+        });
+      }
 
       const resumeTriggers = document.querySelectorAll('[data-resume-trigger]');
       const resumeModal = document.getElementById('resume-modal');
@@ -949,12 +1128,13 @@
           'TECHNICAL SKILLS',
           '- Languages: Python (Data structures, scripting), C (Pointers, memory)',
           '- Web & Tools: HTML5, CSS3, JavaScript, Git & GitHub',
-          '- Data: Descriptive Statistics, Probability, CSV Data Analysis',
+          '- Data & AI: Descriptive Statistics, Probability, CSV Analysis, Prompting',
           '',
           'KEY BUILDS',
           '- Student Dataset & Grade Analyzer (Python, Statistics, CSV)',
           '- C Memory & Algorithms Workbench (C, Pointers, Git)',
-          '- CU Study & GPA Planner Utility (JavaScript, Responsive UI)'
+          '- CU Study & GPA Planner Utility (JavaScript, Responsive UI)',
+          '- Banking Simulation System (Accounts, Transactions, GitHub)'
         ];
         const esc = (s) => s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
         let stream = 'BT\n/F1 10 Tf\n48 750 Td\n14 TL\n';
