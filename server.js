@@ -1,5 +1,6 @@
 import express from 'express';
 import nodemailer from 'nodemailer';
+import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -32,7 +33,11 @@ const BLOCKED_PATHS = new Set([
 ]);
 
 app.use((req, res, next) => {
-  if (BLOCKED_PATHS.has(req.path) || req.path.startsWith('/node_modules')) {
+  if (
+    BLOCKED_PATHS.has(req.path) ||
+    req.path.startsWith('/node_modules') ||
+    req.path.startsWith('/data')
+  ) {
     return res.status(404).end();
   }
   next();
@@ -132,60 +137,157 @@ app.post('/api/contact', async (req, res) => {
       : rawSmtpPass;
   const recipient = cleanEnv(process.env.CONTACT_TO_EMAIL) || 'abhinavrajput756@gmail.com';
 
-  if (!smtpHost || !smtpUser || !smtpPass) {
-    return res.status(503).json({
-      ok: false,
-      code: 'SMTP_NOT_CONFIGURED',
-      error: 'SMTP is not configured on the server yet. Set SMTP_HOST, SMTP_USER, and SMTP_PASS in your environment secrets.',
-    });
-  }
-
-  try {
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpSecure,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-      connectionTimeout: 10000,
-      greetingTimeout: 10000,
-      socketTimeout: 15000,
-    });
-
-    const safeReplyName = name.replace(/["<>]/g, '');
-
-    await transporter.sendMail({
-      from: `"Portfolio Contact" <${smtpUser}>`,
-      to: recipient,
-      replyTo: safeReplyName ? `"${safeReplyName}" <${email}>` : email,
-      subject: `[Portfolio] ${subject}`,
-      text: `New message from your portfolio contact form\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}\n`,
-    });
-
-    return res.status(200).json({ ok: true, message: 'Message sent successfully.' });
-  } catch (err) {
-    if (err?.code === 'EAUTH' || err?.responseCode === 535) {
-      return res.status(502).json({
-        ok: false,
-        code: 'SMTP_AUTH_FAILED',
-        error:
-          'SMTP login was rejected by the mail server. For Gmail, enable 2-Step Verification and set SMTP_PASS to a 16-character Google App Password (not your regular Gmail password) for the same SMTP_USER email.',
+  const saveBackup = async (deliveryMode) => {
+    try {
+      const dataDir = path.join(__dirname, 'data');
+      await fs.mkdir(dataDir, { recursive: true });
+      const record = JSON.stringify({
+        timestamp: new Date().toISOString(),
+        delivery: deliveryMode,
+        name,
+        email,
+        subject,
+        message,
       });
+      await fs.appendFile(path.join(dataDir, 'messages.jsonl'), `${record}\n`, 'utf8');
+      return true;
+    } catch {
+      return false;
     }
+  };
 
-    return res.status(502).json({
-      ok: false,
-      code: 'SMTP_SEND_FAILED',
-      error: 'Could not send email through SMTP right now. Please check your SMTP settings or use Compose in Gmail.',
+  const relayViaFormSubmit = async () => {
+    try {
+      const fsRes = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            Origin: 'https://abhinavrajput756-hue.github.io',
+            Referer: 'https://abhinavrajput756-hue.github.io/abhiinavsinghhh/',
+            'User-Agent': 'Mozilla/5.0 (compatible; AbhinavPortfolio/1.0)',
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            _replyto: email,
+            _subject: `[Portfolio] ${subject}`,
+            message,
+            _captcha: 'false',
+            _template: 'table',
+          }),
+          signal: AbortSignal.timeout(12000),
+        }
+      );
+
+      const fsData = await fsRes.json().catch(() => ({}));
+      const okFlag = fsData.success === true || fsData.success === 'true';
+      if (fsRes.ok && okFlag) {
+        return { delivered: true, activationPending: false };
+      }
+
+      const fsMsg = String(fsData.message || '');
+      if (/activat/i.test(fsMsg)) {
+        return { delivered: false, activationPending: true, detail: fsMsg };
+      }
+      return { delivered: false, activationPending: false, detail: fsMsg };
+    } catch {
+      return { delivered: false, activationPending: false };
+    }
+  };
+
+  // 1. Try SMTP first if credentials are present
+  if (smtpHost && smtpUser && smtpPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: smtpHost,
+        port: smtpPort,
+        secure: smtpSecure,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+        connectionTimeout: 10000,
+        greetingTimeout: 10000,
+        socketTimeout: 15000,
+      });
+
+      const safeReplyName = name.replace(/["<>]/g, '');
+
+      await transporter.sendMail({
+        from: `"Portfolio Contact" <${smtpUser}>`,
+        to: recipient,
+        replyTo: safeReplyName ? `"${safeReplyName}" <${email}>` : email,
+        subject: `[Portfolio] ${subject}`,
+        text: `New message from your portfolio contact form\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}\n`,
+      });
+
+      return res.status(200).json({
+        ok: true,
+        delivery: 'smtp',
+        message: 'Message sent! Thanks for reaching out — I will reply within 24–48 hours.',
+      });
+    } catch {
+      // Fall through cleanly to the automatic FormSubmit email relay below
+    }
+  }
+
+  // 2. Automatic server-side FormSubmit email relay (no SMTP password required)
+  const fsResult = await relayViaFormSubmit();
+  if (fsResult.delivered) {
+    return res.status(200).json({
+      ok: true,
+      delivery: 'formsubmit',
+      message: 'Message sent! Thanks for reaching out — I will reply within 24–48 hours.',
     });
   }
+
+  // 3. Preserve the message safely so nothing is lost while activation completes
+  const backedUp = await saveBackup(fsResult.activationPending ? 'activation_pending' : 'backup');
+
+  if (fsResult.activationPending) {
+    return res.status(202).json({
+      ok: true,
+      delivery: 'activation_pending',
+      message:
+        'Message received! One-time email activation was just sent to abhinavrajput756@gmail.com — click "Activate Form" in that email so future submissions arrive directly in your inbox.',
+    });
+  }
+
+  if (backedUp) {
+    return res.status(202).json({
+      ok: true,
+      delivery: 'saved_backup',
+      message:
+        'Message saved! Direct email relay is temporarily busy — feel free to also tap "Compose in Gmail" if urgent.',
+    });
+  }
+
+  return res.status(502).json({
+    ok: false,
+    code: 'DELIVERY_FAILED',
+    error: 'Could not deliver your message right now. Please tap "Compose in Gmail" or copy abhinavrajput756@gmail.com.',
+  });
 });
 
-app.use(express.static(__dirname, { dotfiles: 'ignore' }));
+const noCacheStaticOptions = {
+  dotfiles: 'ignore',
+  etag: false,
+  lastModified: false,
+  setHeaders(res, filePath) {
+    if (/\.(html|css|js)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    }
+  },
+};
+
+app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore' }));
+app.use(express.static(__dirname, noCacheStaticOptions));
 
 app.get('*', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 

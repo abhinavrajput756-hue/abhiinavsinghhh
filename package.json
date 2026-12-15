@@ -10,6 +10,7 @@
     "lint": "node -c server.js && node -c script.js"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "express": "^4.21.2",
     "nodemailer": "^10.6.3"
   }

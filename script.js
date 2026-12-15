@@ -155,8 +155,6 @@
           stack: ['Python', 'Streamlit', 'CSV/XLSX', 'Statistics'],
           repoUrl: 'https://sgrade-analyzer.streamlit.app',
           repoLabel: 'Open Live App ↗',
-          demoAnchor: '#datalab',
-          demoLabel: 'Try Data Sandbox →',
           points: [
             'Ingests and cleans raw CSV and XLSX academic sheets automatically with missing-value checks.',
             'Computes descriptive statistics and surfaces attendance-to-performance correlations visually.',
@@ -186,9 +184,9 @@
           id: 2,
           cat: 'systems',
           stage: 'completed',
-          statusTone: 'built',
+          statusTone: 'in-progress',
           tag: '03 / Systems & Hardware',
-          status: '✓ Built',
+          status: '◐ In Progress',
           title: 'Android PC Touch Control Deck',
           summary: 'Repurposed secondary Android phone turned into a low-latency Windows macro and control deck using ADB and the PhoneBox desktop agent.',
           stack: ['Android', 'ADB', 'PhoneBox', 'Windows'],
@@ -204,9 +202,9 @@
           id: 3,
           cat: 'systems',
           stage: 'completed',
-          statusTone: 'built',
+          statusTone: 'in-progress',
           tag: '04 / Simulation & Code',
-          status: '✓ Built',
+          status: '◐ In Progress',
           title: 'Banking Simulation System',
           summary: 'Structured banking simulation modeling customer accounts, deposits, withdrawals, balance checks, and clean transaction workflows.',
           stack: ['Simulation', 'Accounts', 'Transactions', 'GitHub'],
@@ -498,64 +496,7 @@
         });
       }
 
-      // 1C. Interactive Data Sandbox & FAQ Accordion
-      const labDatasets = [
-        { name: 'Dataset: Weekly Study Hours', labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], values: [4.5, 6.0, 5.2, 7.5, 6.8, 8.2], max: 10 },
-        { name: 'Dataset: Python Quiz Scores (%)', labels: ['Lab 1', 'Lab 2', 'Lab 3', 'Lab 4', 'Lab 5', 'Lab 6'], values: [72, 78, 84, 81, 90, 94], max: 100 }
-      ];
-      let labIdx = 0;
-
-      function renderDataLab() {
-        const barsEl = document.getElementById('lab-bars');
-        const nameEl = document.getElementById('lab-dataset-name');
-        if (!barsEl || !nameEl) return;
-
-        const ds = labDatasets[labIdx];
-        nameEl.textContent = ds.name;
-        barsEl.innerHTML = ds.values.map((v, i) => {
-          const pctH = Math.max(16, Math.round((v / ds.max) * 100));
-          return `<div class="lab-col"><span class="lab-val">${v}</span><div class="lab-bar" style="height:${pctH}%"></div><span class="lab-lbl">${ds.labels[i]}</span></div>`;
-        }).join('');
-
-        const n = ds.values.length;
-        const mean = ds.values.reduce((a, b) => a + b, 0) / n;
-        const sorted = [...ds.values].sort((a, b) => a - b);
-        const median = (sorted[2] + sorted[3]) / 2;
-        const variance = ds.values.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) / n;
-        const std = Math.sqrt(variance);
-        const peak = Math.max(...ds.values);
-
-        const setStat = (id, val) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = val;
-        };
-        setStat('stat-mean', mean.toFixed(1));
-        setStat('stat-median', median.toFixed(1));
-        setStat('stat-std', std.toFixed(2));
-        setStat('stat-max', peak);
-      }
-      renderDataLab();
-
-      const labModeBtn = document.getElementById('lab-mode-btn');
-      const labShuffleBtn = document.getElementById('lab-shuffle-btn');
-      if (labModeBtn) {
-        labModeBtn.addEventListener('click', () => {
-          labIdx = (labIdx + 1) % labDatasets.length;
-          renderDataLab();
-        });
-      }
-      if (labShuffleBtn) {
-        labShuffleBtn.addEventListener('click', () => {
-          const ds = labDatasets[labIdx];
-          ds.values = ds.values.map(() =>
-            ds.max === 10
-              ? +(2.5 + Math.random() * 6.8).toFixed(1)
-              : Math.round(62 + Math.random() * 36)
-          );
-          renderDataLab();
-        });
-      }
-
+      // 1C. FAQ Accordion
       document.querySelectorAll('.faq-q').forEach((btn) => {
         btn.addEventListener('click', () => {
           const item = btn.closest('.faq-item');
@@ -929,9 +870,15 @@
       }
 
       if (gmailBtn) {
-        gmailBtn.addEventListener('click', () => {
-          window.open(buildGmailUrl(), '_blank', 'noopener,noreferrer');
+        const syncGmailHref = () => {
+          gmailBtn.href = buildGmailUrl();
+        };
+        syncGmailHref();
+        ['f-name', 'f-email', 'f-subject', 'f-msg'].forEach((id) => {
+          const field = document.getElementById(id);
+          if (field) field.addEventListener('input', syncGmailHref);
         });
+        gmailBtn.addEventListener('click', syncGmailHref);
       }
 
       const formStatus = document.getElementById('form-status');
@@ -959,6 +906,7 @@
             body: JSON.stringify({
               name,
               email,
+              _replyto: email,
               _subject: subj,
               message: msg,
               _captcha: 'false',
@@ -967,10 +915,21 @@
             signal: controller.signal
           });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.success === 'false' || data.success === false) {
-            throw new Error(data.message || 'Could not deliver your message right now. Please try again or use Compose in Gmail.');
+          const okFlag = data.success === true || data.success === 'true';
+          if (res.ok && okFlag) {
+            return {
+              ok: true,
+              message: 'Message sent! Thanks for reaching out — I will reply within 24–48 hours.'
+            };
           }
-          return true;
+          if (/activat/i.test(String(data.message || ''))) {
+            return {
+              ok: true,
+              message:
+                'One-time email activation was just sent to abhinavrajput756@gmail.com — click "Activate Form" in that email to enable direct inbox delivery.'
+            };
+          }
+          throw new Error(data.message || 'Could not deliver your message right now. Please tap "Compose in Gmail".');
         } finally {
           clearTimeout(timer);
         }
@@ -996,10 +955,10 @@
           setFormStatus('Sending your message...', '');
 
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 15000);
+          const timer = setTimeout(() => controller.abort(), 18000);
 
           try {
-            let delivered = false;
+            let successMessage = '';
 
             if (location.protocol.startsWith('http')) {
               const res = await fetch('/api/contact', {
@@ -1018,37 +977,29 @@
               });
 
               if (res.status === 404 || res.status === 405) {
-                delivered = await sendViaStaticFallback({ name, email, subj, msg });
+                const fallbackResult = await sendViaStaticFallback({ name, email, subj, msg });
+                successMessage = fallbackResult.message;
               } else {
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.ok) {
-                  delivered = true;
-                } else if (
-                  res.status === 502 ||
-                  res.status === 503 ||
-                  data.code === 'SMTP_NOT_CONFIGURED' ||
-                  data.code === 'SMTP_AUTH_FAILED' ||
-                  data.code === 'SMTP_SEND_FAILED'
-                ) {
-                  try {
-                    delivered = await sendViaStaticFallback({ name, email, subj, msg });
-                  } catch {
-                    throw new Error(data.error || 'Could not send your message via SMTP right now.');
-                  }
+                  successMessage =
+                    data.message || 'Message sent! Thanks for reaching out — I will reply within 24–48 hours.';
                 } else {
-                  throw new Error(data.error || 'Could not send your message right now.');
+                  throw new Error(data.error || 'Could not send your message right now. Please tap "Compose in Gmail".');
                 }
               }
             } else {
-              throw new Error('Open the site over HTTP/HTTPS to send messages directly.');
+              const fallbackResult = await sendViaStaticFallback({ name, email, subj, msg });
+              successMessage = fallbackResult.message;
             }
 
-            if (delivered) {
+            if (successMessage) {
               if (submitBtn) submitBtn.querySelector('span').textContent = '✓ Sent!';
-              setFormStatus('Message sent! Thanks for reaching out — I will reply within 24–48 hours.', 'ok');
+              setFormStatus(successMessage, 'ok');
               form.reset();
               if (charCountEl) charCountEl.textContent = '0 / 600';
               document.querySelectorAll('.topic-pill').forEach((p) => p.classList.remove('selected'));
+              if (gmailBtn) gmailBtn.href = buildGmailUrl();
               setTimeout(() => {
                 if (submitBtn) submitBtn.querySelector('span').textContent = 'Send message';
               }, 3000);
@@ -1056,8 +1007,8 @@
           } catch (err) {
             const message =
               err && err.name === 'AbortError'
-                ? 'Request timed out while sending. Please try again or use Compose in Gmail.'
-                : (err && err.message) || 'Could not send your message right now. Please try again or use Compose in Gmail.';
+                ? 'Request timed out while sending. Please try again or tap "Compose in Gmail".'
+                : (err && err.message) || 'Could not send your message right now. Please tap "Compose in Gmail".';
             setFormStatus(message, 'err');
             if (submitBtn) submitBtn.querySelector('span').textContent = 'Send message';
           } finally {

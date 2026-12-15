@@ -9,7 +9,6 @@
 - [Skills](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#skills): Interactive filterable skill set across Python, C, Web Design, Data Science, Git/GitHub, and AI/Prompt Engineering.
 - [Projects](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#projects): Featured builds including Student Dataset & Grade Analyzer, C Memory & Algorithms Workbench, CU Study & GPA Planner Utility, and Banking Simulation System.
 - [AI Lab](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#ai-workflow): Interactive prompt builder and human-in-the-loop review checklist.
-- [Live Data Sandbox](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#datalab): Browser-based descriptive statistics playground (mean, median, standard deviation, peak value).
 - [Milestones](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#milestones): Public GitHub activity, learning roadmap, and downloadable PDF resume.
 - [Journey](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#journey): Academic timeline and current quarterly study sprint.
 - [Contact](https://abhinavrajput756-hue.github.io/abhiinavsinghhh/#contact): Direct contact form, Gmail compose link, and one-click email copy (`abhinavrajput756@gmail.com`).

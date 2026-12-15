@@ -1102,6 +1102,12 @@
       border-color: rgba(212, 175, 55, 0.34);
     }
 
+    .proj-status.in-progress {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.36);
+    }
+
     .proj-status.queue-status {
       color: #fbbf24;
       background: rgba(245, 158, 11, 0.12);
@@ -1388,90 +1394,6 @@
       white-space: nowrap;
       min-width: 11.2rem;
       padding: 0.88rem 1.65rem;
-    }
-
-    /* Interactive Data Lab Playground */
-    .lab-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.35rem;
-      align-items: stretch;
-    }
-
-    .lab-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .lab-bars {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      align-items: end;
-      gap: 0.75rem;
-      height: 11.5rem;
-      padding: 1rem 0.6rem 0.25rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .lab-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.45rem;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
-    .lab-bar {
-      width: 100%;
-      max-width: 2.4rem;
-      border-radius: 10px 10px 4px 4px;
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold) 55%, var(--bronze));
-      box-shadow: 0 8px 20px rgba(228, 201, 136, 0.18);
-      transition: height 0.65s var(--ease-out-expo), filter 0.25s ease;
-    }
-
-    .lab-col:hover .lab-bar {
-      filter: brightness(1.15);
-    }
-
-    .lab-val {
-      font: 600 0.75rem 'JetBrains Mono', monospace;
-      color: var(--gold-bright);
-    }
-
-    .lab-lbl {
-      font: 500 0.74rem 'JetBrains Mono', monospace;
-      color: var(--muted);
-    }
-
-    .lab-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-    }
-
-    .lab-stat {
-      padding: 1rem 1.1rem;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .lab-stat span {
-      display: block;
-      font: 500 0.76rem 'JetBrains Mono', monospace;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .lab-stat b {
-      font: 800 1.45rem 'Bricolage Grotesque', sans-serif;
-      color: var(--gold-bright);
     }
 
     /* FAQ Accordion */
@@ -1835,12 +1757,6 @@
       }
     }
 
-    @media (max-width: 860px) {
-      .lab-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     @media (max-width: 680px) {
       .projects-grid,
       .form-row {
@@ -1930,3 +1846,4 @@
 .footer-links a{transition:color .25s ease}
 .footer-links a:hover{color:var(--gold)}
 .footer-top{color:var(--gold);font-weight:600}
+

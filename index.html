@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261214">
 </head>
 <body>
   <div class="aurora" aria-hidden="true">
@@ -281,7 +281,7 @@
               <div>
                 <div class="proj-top">
                   <span class="proj-tag">03 / Systems &amp; Hardware</span>
-                  <span class="proj-status built">✓ Built</span>
+                  <span class="proj-status in-progress">◐ In Progress</span>
                 </div>
                 <h3>Android PC Touch Control Deck</h3>
                 <p>Repurposed secondary Android phone turned into a low-latency Windows macro and control deck using ADB and the PhoneBox desktop agent.</p>
@@ -296,7 +296,7 @@
               <div>
                 <div class="proj-top">
                   <span class="proj-tag">04 / Simulation &amp; Code</span>
-                  <span class="proj-status built">✓ Built</span>
+                  <span class="proj-status in-progress">◐ In Progress</span>
                 </div>
                 <h3>Banking Simulation System</h3>
                 <p>Structured banking simulation modeling customer accounts, deposits, withdrawals, balance checks, and clean transaction workflows.</p>
@@ -405,44 +405,6 @@
             <li>Refine the prompt when the output misses the goal.</li>
           </ul>
           <p class="demo-disclaimer">This is a front-end demonstration. It does not call an AI service or automate an external app.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Data Science Mini-Lab -->
-    <section id="datalab">
-      <div class="skills-head">
-        <div>
-          <span class="section-eyebrow rv" style="transition-delay: 0ms;">Interactive Playground</span>
-          <h2 class="rv" style="transition-delay: 75ms;">Live Data Sandbox</h2>
-          <p class="hint rv" style="transition-delay: 150ms;">Test a live statistical summary simulator—shuffle sample datasets or switch metrics.</p>
-        </div>
-      </div>
-
-      <div class="lab-grid">
-        <div class="glass card">
-          <div class="lab-controls">
-            <span class="proj-tag" id="lab-dataset-name">Dataset: Weekly Study Hours</span>
-            <div style="display: flex; gap: 0.5rem;">
-              <button type="button" class="filter-btn active" id="lab-mode-btn">Switch Dataset</button>
-              <button type="button" class="filter-btn" id="lab-shuffle-btn">↻ Resample</button>
-            </div>
-          </div>
-          <div class="lab-bars" id="lab-bars"><div class="lab-col"><span class="lab-val">4.5</span><div class="lab-bar" style="height:45%"></div><span class="lab-lbl">Mon</span></div><div class="lab-col"><span class="lab-val">6</span><div class="lab-bar" style="height:60%"></div><span class="lab-lbl">Tue</span></div><div class="lab-col"><span class="lab-val">5.2</span><div class="lab-bar" style="height:52%"></div><span class="lab-lbl">Wed</span></div><div class="lab-col"><span class="lab-val">7.5</span><div class="lab-bar" style="height:75%"></div><span class="lab-lbl">Thu</span></div><div class="lab-col"><span class="lab-val">6.8</span><div class="lab-bar" style="height:68%"></div><span class="lab-lbl">Fri</span></div><div class="lab-col"><span class="lab-val">8.2</span><div class="lab-bar" style="height:82%"></div><span class="lab-lbl">Sat</span></div></div>
-        </div>
-
-        <div class="glass card" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <span class="proj-tag" style="margin-bottom: 0.6rem; display: inline-block;">Descriptive Summary</span>
-            <h3>Instant Stats Engine</h3>
-            <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem;">Computed live in JavaScript using the same formulas I practise in Python.</p>
-          </div>
-          <div class="lab-stats">
-            <div class="lab-stat"><span>Mean (μ)</span><b id="stat-mean">6.4</b></div>
-            <div class="lab-stat"><span>Median</span><b id="stat-median">6.4</b></div>
-            <div class="lab-stat"><span>Std Dev (σ)</span><b id="stat-std">1.28</b></div>
-            <div class="lab-stat"><span>Peak Value</span><b id="stat-max">8.2</b></div>
-          </div>
         </div>
       </div>
     </section>
@@ -611,10 +573,10 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"></path><path d="M22 2L15 22L11 13L2 9L22 2Z"></path></svg>
             <span>Send message</span>
           </button>
-          <button class="btn glass mag" id="gmail-btn" type="button">
+          <a class="btn glass mag" id="gmail-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=abhinavrajput756@gmail.com" target="_blank" rel="noopener noreferrer">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
             <span>Compose in Gmail</span>
-          </button>
+          </a>
           <button class="btn glass mag" id="copy-email-btn" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             <span>Copy email</span>
@@ -655,7 +617,6 @@
       <div class="pm-stack" id="pm-stack"></div>
       <div class="pm-actions">
         <button type="button" class="btn primary" id="pm-collab">Discuss this build</button>
-        <button type="button" class="btn glass" id="pm-demo" hidden>Try Data Sandbox →</button>
         <a class="btn glass" id="pm-repo" href="https://github.com/abhinavrajput756-hue/banking-simulation-system" target="_blank" rel="noopener noreferrer" hidden>GitHub Repo ↗</a>
       </div>
     </div>
@@ -707,5 +668,5 @@
     </div>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261214" defer></script>
 </body></html>
